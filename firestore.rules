@@ -1,0 +1,176 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Default deny catch-all (fail closed)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Core Authentication & Validation Helpers
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerifiedUser() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    // User Profile Validator
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'displayName', 'email', 'workspaceMode', 'track',
+          'intendedMajorOrRole', 'examOrProgramFocus', 'currentDay', 'totalDays',
+          'weeklyStudyHours', 'baselineMockScore', 'currentCompositeScore',
+          'learningStyle', 'personalityProfile', 'targetCollegesOrRoles',
+          'hasCompletedLaunchpad', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'displayName', 'email', 'workspaceMode', 'track',
+          'intendedMajorOrRole', 'examOrProgramFocus', 'currentDay', 'totalDays',
+          'weeklyStudyHours', 'baselineMockScore', 'currentCompositeScore',
+          'learningStyle', 'personalityProfile', 'targetCollegesOrRoles',
+          'hasCompletedLaunchpad', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId == userId
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+        && data.workspaceMode in ['student-real', 'demo-sandbox']
+        && data.track in ['admissions', 'curriculum', 'both', 'career']
+        && data.intendedMajorOrRole is string && data.intendedMajorOrRole.size() >= 1 && data.intendedMajorOrRole.size() <= 120
+        && data.examOrProgramFocus is string && data.examOrProgramFocus.size() <= 160
+        && data.currentDay is number && data.currentDay >= 1 && data.currentDay <= 365
+        && data.totalDays is number && data.totalDays >= 1 && data.totalDays <= 365
+        && data.weeklyStudyHours is number && data.weeklyStudyHours >= 1 && data.weeklyStudyHours <= 80
+        && data.baselineMockScore is number && data.baselineMockScore >= 0 && data.baselineMockScore <= 100
+        && data.currentCompositeScore is number && data.currentCompositeScore >= 0 && data.currentCompositeScore <= 100
+        && data.learningStyle is string && data.learningStyle.size() <= 120
+        && data.personalityProfile is string && data.personalityProfile.size() <= 120
+        && data.targetCollegesOrRoles is list && data.targetCollegesOrRoles.size() <= 10
+        && data.hasCompletedLaunchpad is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // Proof Vault Artifact Validator
+    function isValidArtifact(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'artifactId', 'title', 'subjectModule', 'artifactType',
+          'loggedDay', 'scorePct', 'durationMinutes', 'halfLifeDays',
+          'verifiedTokens', 'summary', 'difficultyTier', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'artifactId', 'title', 'subjectModule', 'artifactType',
+          'loggedDay', 'scorePct', 'durationMinutes', 'halfLifeDays',
+          'verifiedTokens', 'summary', 'difficultyTier', 'createdAt'
+        ])
+        && data.ownerId is string && data.ownerId == userId
+        && data.artifactId is string && data.artifactId.size() >= 1 && data.artifactId.size() <= 64
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 160
+        && data.subjectModule is string && data.subjectModule.size() >= 1 && data.subjectModule.size() <= 120
+        && data.artifactType in [
+          'Timed Problem Set', 'Socratic Teach-Back', 'Error-Analysis Drill',
+          'Lab / Code Build', 'Arena Defense', 'Weekly Checkpoint',
+          'Essay / Portfolio Evidence'
+        ]
+        && data.loggedDay is number && data.loggedDay >= 1 && data.loggedDay <= 365
+        && data.scorePct is number && data.scorePct >= 0 && data.scorePct <= 100
+        && data.durationMinutes is number && data.durationMinutes >= 1 && data.durationMinutes <= 360
+        && data.halfLifeDays is number && data.halfLifeDays >= 1 && data.halfLifeDays <= 90
+        && data.verifiedTokens is list && data.verifiedTokens.size() <= 12
+        && data.summary is string && data.summary.size() <= 1000
+        && data.difficultyTier in ['Foundational', 'Standard', 'Adversarial']
+        && data.createdAt is timestamp;
+    }
+
+    // Coding Lab Run Validator
+    function isValidCodeRun(data, userId) {
+      return data.keys().hasAll([
+          'ownerId', 'challengeId', 'language', 'title', 'passed',
+          'durationMs', 'runtimeUsed', 'xpAwarded', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'challengeId', 'language', 'title', 'passed',
+          'durationMs', 'runtimeUsed', 'xpAwarded', 'createdAt'
+        ])
+        && data.ownerId is string && data.ownerId == userId
+        && data.challengeId is string && data.challengeId.size() >= 1 && data.challengeId.size() <= 64
+        && data.language in ['python', 'cpp', 'c', 'lua', 'java', 'javascript', 'html-css']
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 140
+        && data.passed is bool
+        && data.durationMs is number && data.durationMs >= 0 && data.durationMs <= 30000
+        && data.runtimeUsed is string && data.runtimeUsed.size() >= 1 && data.runtimeUsed.size() <= 80
+        && data.xpAwarded is number && data.xpAwarded >= 0 && data.xpAwarded <= 500
+        && data.createdAt is timestamp;
+    }
+
+    // Private User Document (No root collection listing)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && existing().ownerId == request.auth.uid
+        && isValidUserProfile(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName', 'email', 'workspaceMode', 'track',
+          'intendedMajorOrRole', 'examOrProgramFocus', 'currentDay', 'totalDays',
+          'weeklyStudyHours', 'baselineMockScore', 'currentCompositeScore',
+          'learningStyle', 'personalityProfile', 'targetCollegesOrRoles',
+          'hasCompletedLaunchpad', 'updatedAt'
+        ]);
+      allow delete: if isValidId(userId) && isOwner(userId);
+
+      // Private Proof Vault Artifacts
+      match /artifacts/{artifactId} {
+        allow get: if isValidId(userId) && isValidId(artifactId) && isOwner(userId) && existing().ownerId == request.auth.uid;
+        allow list: if isValidId(userId) && isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(artifactId)
+          && isOwner(userId)
+          && isValidArtifact(incoming(), userId)
+          && incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(artifactId) && isOwner(userId) && existing().ownerId == request.auth.uid;
+      }
+
+      // Private Coding Lab Runs
+      match /codeRuns/{runId} {
+        allow get: if isValidId(userId) && isValidId(runId) && isOwner(userId) && existing().ownerId == request.auth.uid;
+        allow list: if isValidId(userId) && isOwner(userId) && resource.data.ownerId == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(runId)
+          && isOwner(userId)
+          && isValidCodeRun(incoming(), userId)
+          && incoming().createdAt == request.time;
+        allow update: if false;
+        allow delete: if isValidId(userId) && isValidId(runId) && isOwner(userId) && existing().ownerId == request.auth.uid;
+      }
+    }
+  }
+}

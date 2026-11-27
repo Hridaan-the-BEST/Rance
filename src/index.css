@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #080414;
+    color: #f1f5f9;
+    scroll-behavior: smooth;
+    color-scheme: dark;
+  }
+
+  body {
+    background-color: #080414;
+    color: #f1f5f9;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Cosmic Midnight-Violet Starfield Canvas (inspired by Rance cosmic aesthetic) */
+.rance-cosmic-bg {
+  background-color: #080414;
+  background-image:
+    radial-gradient(ellipse 75% 55% at 50% -10%, rgba(168, 85, 247, 0.34) 0%, rgba(91, 33, 182, 0.14) 45%, transparent 78%),
+    radial-gradient(ellipse 55% 45% at 88% 32%, rgba(236, 72, 153, 0.22) 0%, transparent 65%),
+    radial-gradient(ellipse 50% 45% at 12% 68%, rgba(59, 130, 246, 0.16) 0%, transparent 65%),
+    radial-gradient(circle at 22% 18%, rgba(255, 255, 255, 0.22) 1px, transparent 1.5px),
+    radial-gradient(circle at 78% 14%, rgba(255, 255, 255, 0.2) 1px, transparent 1.5px),
+    radial-gradient(circle at 64% 38%, rgba(196, 181, 253, 0.24) 1px, transparent 1.5px),
+    radial-gradient(circle at 14% 44%, rgba(244, 114, 182, 0.22) 1px, transparent 1.5px),
+    radial-gradient(circle at 86% 62%, rgba(255, 255, 255, 0.18) 1px, transparent 1.5px),
+    radial-gradient(circle at 38% 82%, rgba(196, 181, 253, 0.18) 1px, transparent 1.5px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 340px 340px, 420px 420px, 380px 380px, 460px 460px, 500px 500px, 400px 400px;
+}
+
+.rance-workspace-bg {
+  background-color: #090516;
+  background-image:
+    radial-gradient(ellipse 65% 40% at 60% 0%, rgba(124, 58, 237, 0.2) 0%, transparent 70%),
+    radial-gradient(ellipse 45% 35% at 95% 25%, rgba(219, 39, 119, 0.12) 0%, transparent 65%);
+}
+
+.rance-gradient-text {
+  background: linear-gradient(95deg, #c084fc 0%, #e879f9 48%, #f472b6 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.rance-cta-gradient {
+  background: linear-gradient(95deg, #9333ea 0%, #c026d3 52%, #ec4899 100%);
+}
+
+.rance-cta-gradient:hover {
+  background: linear-gradient(95deg, #a855f7 0%, #d946ef 52%, #f43f5e 100%);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0c071d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2e2058;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4c358f;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "entities": {
+    "UserProfileDoc": {
+      "title": "UserProfileDoc",
+      "description": "Private Rance student profile and learning workspace settings owned exclusively by the authenticated user.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "description": "Firebase Auth UID of the account owner" },
+        "displayName": { "type": "string", "description": "Student display name" },
+        "email": { "type": "string", "format": "email", "description": "Private account email address" },
+        "workspaceMode": { "type": "string", "enum": ["student-real", "demo-sandbox"] },
+        "track": { "type": "string", "enum": ["admissions", "curriculum", "both", "career"] },
+        "intendedMajorOrRole": { "type": "string" },
+        "examOrProgramFocus": { "type": "string" },
+        "currentDay": { "type": "number" },
+        "totalDays": { "type": "number" },
+        "weeklyStudyHours": { "type": "number" },
+        "baselineMockScore": { "type": "number" },
+        "currentCompositeScore": { "type": "number" },
+        "learningStyle": { "type": "string" },
+        "personalityProfile": { "type": "string" },
+        "targetCollegesOrRoles": { "type": "array", "items": { "type": "string" } },
+        "hasCompletedLaunchpad": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "displayName",
+        "email",
+        "workspaceMode",
+        "track",
+        "intendedMajorOrRole",
+        "examOrProgramFocus",
+        "currentDay",
+        "totalDays",
+        "weeklyStudyHours",
+        "baselineMockScore",
+        "currentCompositeScore",
+        "learningStyle",
+        "personalityProfile",
+        "targetCollegesOrRoles",
+        "hasCompletedLaunchpad",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ProofArtifactDoc": {
+      "title": "ProofArtifactDoc",
+      "description": "Private verified Proof Vault record logged by the student.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "artifactId": { "type": "string" },
+        "title": { "type": "string" },
+        "subjectModule": { "type": "string" },
+        "artifactType": { "type": "string" },
+        "loggedDay": { "type": "number" },
+        "scorePct": { "type": "number" },
+        "durationMinutes": { "type": "number" },
+        "halfLifeDays": { "type": "number" },
+        "verifiedTokens": { "type": "array", "items": { "type": "string" } },
+        "summary": { "type": "string" },
+        "difficultyTier": { "type": "string", "enum": ["Foundational", "Standard", "Adversarial"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "artifactId",
+        "title",
+        "subjectModule",
+        "artifactType",
+        "loggedDay",
+        "scorePct",
+        "durationMinutes",
+        "halfLifeDays",
+        "verifiedTokens",
+        "summary",
+        "difficultyTier",
+        "createdAt"
+      ]
+    },
+    "CodeRunDoc": {
+      "title": "CodeRunDoc",
+      "description": "Private Rance Coding Lab submission record across Python, C++, C, Lua, Java, JavaScript, or HTML/CSS.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string" },
+        "challengeId": { "type": "string" },
+        "language": {
+          "type": "string",
+          "enum": ["python", "cpp", "c", "lua", "java", "javascript", "html-css"]
+        },
+        "title": { "type": "string" },
+        "passed": { "type": "boolean" },
+        "durationMs": { "type": "number" },
+        "runtimeUsed": { "type": "string" },
+        "xpAwarded": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerId",
+        "challengeId",
+        "language",
+        "title",
+        "passed",
+        "durationMs",
+        "runtimeUsed",
+        "xpAwarded",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfileDoc" },
+      "description": "Private Rance student workspace profile (strictly owner-only)."
+    },
+    "/users/{userId}/artifacts/{artifactId}": {
+      "schema": { "$ref": "#/entities/ProofArtifactDoc" },
+      "description": "Student's private Proof Vault artifacts."
+    },
+    "/users/{userId}/codeRuns/{runId}": {
+      "schema": { "$ref": "#/entities/CodeRunDoc" },
+      "description": "Student's private multi-language Coding Lab runs."
+    }
+  }
+}

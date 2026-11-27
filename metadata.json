@@ -1,0 +1,6 @@
+{
+  "name": "AI Future Builder",
+  "description": "A personality-aware 90-Day College, Curriculum & Career Execution OS backed by an unbreakable Proof Ledger, forgetting-curve verification engine, and uncertainty-limiting claim export gate.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
