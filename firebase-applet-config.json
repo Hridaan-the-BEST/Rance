@@ -1,12 +1,11 @@
 {
-  "projectId": "gen-lang-client-0077636902",
-  "appId": "1:838124751464:web:b02e03f18f34762d8289dd",
-  "apiKey": "AIzaSyAb_bQkXyY49im5OjMM9b76l0vGVACwbr4",
-  "authDomain": "gen-lang-client-0077636902.firebaseapp.com",
-  "firestoreDatabaseId": "ai-studio-aifuturebuilder-0011cc75-8353-4e8a-840a-d1d74679eeb4",
-  "storageBucket": "gen-lang-client-0077636902.firebasestorage.app",
-  "messagingSenderId": "838124751464",
-  "measurementId": "",
-  "oAuthClientId": "838124751464-121se74b0l3qircqvdl4qgehcgamvm3o.apps.googleusercontent.com",
+  "projectId": "rance-07011e",
+  "appId": "1:748023162204:web:741302f2730928c4c0cd99",
+  "apiKey": "AIzaSyD03AgQ8I0bIogkM9WGHLF_xCOnvRiwnBg",
+  "authDomain": "rance-07011e.firebaseapp.com",
+  "firestoreDatabaseId": "(default)",
+  "storageBucket": "rance-07011e.firebasestorage.app",
+  "messagingSenderId": "748023162204",
+  "measurementId": "G-0RZNV8J1WT",
   "recaptchaSiteKey": ""
 }
